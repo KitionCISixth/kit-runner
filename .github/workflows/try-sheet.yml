@@ -19,7 +19,7 @@ jobs:
         include:
           - { name: clippy, run: 'cargo clippy -p kition-sheet-xlsx -p kdm-model -p kition-sheet-engine -p kition-sheet-kit --all-targets -- -D warnings' }
           - { name: xlsx, run: 'cargo test -p kition-sheet-xlsx -p kdm-model --no-fail-fast' }
-          - { name: sdk, run: 'git clone -q https://github.com/KitionAI/kition-sdk sdk && cd sdk && git checkout -q 464b8272c6105500b93aa54629b7ef441649345f && cargo clippy -p kition-office-core --all-targets -- -D warnings && cargo test -p kition-office-core' }
+          - { name: sdk, run: 'git clone -q https://github.com/KitionAI/kition-sdk sdk && cd sdk && git checkout -q ef7653e4fa40ffb6db5f349385a5462a0fe1314a && cargo clippy -p kition-office-core --all-targets -- -D warnings && cargo test -p kition-office-core' }
           - { name: engine, run: 'cargo test -p kition-sheet-engine --no-fail-fast' }
           - { name: kit, run: 'cargo test -p kition-sheet-kit --no-fail-fast' }
           - { name: wasm, run: 'rustup target add wasm32-unknown-unknown && curl -sSfL https://rustwasm.github.io/wasm-pack/installer/init.sh | sh && wasm-pack build bindings/wasm --target web --release --no-typescript --out-dir ../../out' }
